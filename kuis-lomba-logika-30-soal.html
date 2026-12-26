@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="30 soal bergambar interaktif persiapan lomba matematika logika kelas 3 SD.">
+  <title>Petualangan Logika Matematika - Kelas 3</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b45;
+      --muted: #68758f;
+      --purple: #5b4be0;
+      --purple-dark: #4334bd;
+      --pale: #f1f0ff;
+      --line: #e4e8f1;
+      --green: #16875f;
+      --green-pale: #e8f8f0;
+      --red: #b83e52;
+      --red-pale: #fff0f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px;
+      background: linear-gradient(145deg, #f3f5ff, #fbfcff 54%, #f5fbff);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .app { width: min(840px, 100%); margin: 0 auto; }
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid #dcd9ff;
+      border-radius: 999px;
+      background: white;
+      color: var(--purple-dark);
+      letter-spacing: .04em;
+    }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: white;
+      box-shadow: 0 16px 45px #26366512;
+    }
+    .card-inner { padding: clamp(22px, 5vw, 42px); }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .progress-track {
+      height: 9px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      border-radius: 20px;
+      background: #edf0f7;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7969f0, #4b9be8);
+      transition: width .25s ease;
+    }
+    .category {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--purple-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 5vw, 36px); line-height: 1.18; }
+    .intro, .question {
+      color: #34415d;
+      font-size: clamp(17px, 2.5vw, 20px);
+      line-height: 1.55;
+    }
+    .intro { margin: 0 0 24px; }
+    .question { margin: 0 0 20px; font-weight: 650; }
+    .visual {
+      margin: 0 0 22px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #f8f9fd;
+    }
+    .visual-title { margin: 0 0 12px; color: var(--muted); font-size: 13px; font-weight: 750; text-align: center; }
+    .clock-row, .fraction-row, .compare-row, .sequence-row, .move-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .clock-card { display: grid; justify-items: center; gap: 5px; }
+    .clock-card svg { display: block; width: min(150px, 35vw); height: auto; }
+    .clock-caption { color: var(--muted); font-size: 13px; font-weight: 700; }
+    .fraction-card { display: grid; justify-items: center; gap: 8px; min-width: min(220px, 100%); }
+    .fraction-label { color: var(--ink); font-size: 14px; font-weight: 750; }
+    .fraction-strip {
+      display: flex;
+      width: min(230px, 64vw);
+      height: 42px;
+      overflow: hidden;
+      border: 2px solid #596681;
+      border-radius: 8px;
+      background: white;
+    }
+    .fraction-part { flex: 1; border-right: 2px solid white; background: #fff; }
+    .fraction-part:last-child { border-right: 0; }
+    .fraction-part.shaded { background: #8a7cf0; }
+    .fraction-part.green { background: #58bd91; }
+    .sequence-row { gap: 8px; }
+    .sequence-item {
+      display: grid;
+      min-width: 48px;
+      height: 52px;
+      place-items: center;
+      padding: 0 8px;
+      border: 1px solid #dfe3ef;
+      border-radius: 11px;
+      background: white;
+      color: #4d56a8;
+      font-size: 27px;
+      font-weight: 800;
+    }
+    .sequence-item.number { min-width: 58px; color: var(--ink); font-size: 20px; }
+    .sequence-item.missing { border: 2px dashed #aaa2f4; color: var(--purple); }
+    .robot-layout { display: grid; justify-items: center; gap: 14px; }
+    .robot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(40px, 58px));
+      gap: 4px;
+    }
+    .robot-cell {
+      display: grid;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 2px solid #d7ddea;
+      border-radius: 8px;
+      background: white;
+      color: #69758e;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .robot-cell.start { background: #e8e5ff; font-size: 21px; }
+    .robot-cell.finish { background: #ddf8e9; color: #137b50; font-size: 19px; }
+    .commands { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .command {
+      padding: 7px 10px;
+      border: 1px solid #ddd9ff;
+      border-radius: 9px;
+      background: white;
+      color: #493bc5;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .repeat-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #eae8ff;
+      color: #493bc5;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .compare-card { display: grid; min-width: 115px; justify-items: center; gap: 7px; }
+    .compare-bar {
+      display: flex;
+      width: 58px;
+      align-items: end;
+      justify-content: center;
+      border-radius: 8px 8px 2px 2px;
+      background: #7d70eb;
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .compare-card:nth-child(2) .compare-bar { background: #58bd91; }
+    .compare-name { color: var(--muted); font-size: 13px; font-weight: 750; text-align: center; }
+    .chart {
+      display: flex;
+      min-height: 175px;
+      align-items: end;
+      justify-content: center;
+      gap: clamp(12px, 4vw, 30px);
+      padding: 18px 8px 0;
+      border-bottom: 2px solid #aeb8ca;
+    }
+    .chart-item {
+      display: flex;
+      width: 60px;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .chart-bar {
+      display: flex;
+      width: 42px;
+      align-items: start;
+      justify-content: center;
+      padding-top: 5px;
+      border-radius: 7px 7px 0 0;
+      background: #7d70eb;
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .chart-item:nth-child(2) .chart-bar { background: #59b981; }
+    .chart-item:nth-child(3) .chart-bar { background: #ff9a48; }
+    .chart-item:nth-child(4) .chart-bar { background: #9b64db; }
+    .choices { display: grid; gap: 11px; }
+    .choice {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 15px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .15s, background .15s, transform .15s;
+    }
+    .choice:hover:not(:disabled) { transform: translateY(-1px); border-color: #aaa2f4; background: #faf9ff; }
+    .choice:focus-visible, .primary:focus-visible, .secondary:focus-visible { outline: 3px solid #9a92ff; outline-offset: 3px; }
+    .letter {
+      display: grid;
+      width: 33px;
+      height: 33px;
+      flex: 0 0 33px;
+      place-items: center;
+      border-radius: 10px;
+      background: #f0f1f7;
+      color: #53607b;
+      font-weight: 800;
+    }
+    .choice.correct { border-color: #58bd91; background: var(--green-pale); }
+    .choice.correct .letter { background: #c9efdc; color: var(--green); }
+    .choice.incorrect { border-color: #e19aa4; background: var(--red-pale); }
+    .choice.incorrect .letter { background: #ffdade; color: var(--red); }
+    .choice:disabled { cursor: default; }
+    .feedback { display: none; margin-top: 18px; padding: 16px 18px; border-radius: 14px; line-height: 1.55; }
+    .feedback.visible { display: block; }
+    .feedback.good { background: var(--green-pale); color: #145e45; }
+    .feedback.try-again { background: var(--red-pale); color: #7c2d3b; }
+    .feedback strong { display: block; margin-bottom: 4px; }
+    .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+    .primary, .secondary { min-height: 46px; padding: 11px 20px; border: 0; border-radius: 12px; font-weight: 800; cursor: pointer; }
+    .primary { margin-left: auto; background: var(--purple); color: white; }
+    .primary:hover { background: var(--purple-dark); }
+    .primary:disabled { background: #c5c8d6; cursor: not-allowed; }
+    .secondary { background: #f0f1f7; color: #47536d; }
+    .result { text-align: center; }
+    .result-mark {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      background: var(--pale);
+      font-size: 38px;
+    }
+    .result-score { margin: 16px 0 8px; color: var(--purple-dark); font-size: 30px; font-weight: 850; }
+    .result .primary { margin: 16px 0 0; }
+    .footer { padding: 18px 8px 0; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 520px) {
+      body { padding: 18px 12px; }
+      .card-inner { padding: 22px 18px; }
+      .actions { flex-direction: column-reverse; }
+      .primary, .secondary { width: 100%; }
+      .topline { font-size: 12px; }
+      .visual { padding: 14px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topline">
+      <span class="brand">🧠 PETUALANGAN LOGIKA</span>
+      <span>30 soal · Kelas 3 SD</span>
+    </div>
+    <section class="card" aria-live="polite">
+      <div class="card-inner" id="quiz"></div>
+    </section>
+    <div class="footer">Amati gambarnya, pilih jawaban, lalu baca pembahasannya. Semangat berlatih!</div>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        category: "Membaca jam",
+        text: "Jam pada gambar menunjukkan pukul berapa?",
+        visual: { type: "clock", times: [[3, 0]] },
+        choices: ["Pukul 3.00", "Pukul 6.00", "Pukul 12.15", "Pukul 3.30"], answer: 0,
+        explanation: "Jarum panjang menunjuk 12, berarti menitnya 00. Jarum pendek menunjuk 3, jadi waktunya pukul 3.00."
+      },
+      {
+        category: "Membaca jam",
+        text: "Perhatikan jarum jam pada gambar. Waktu yang ditunjukkan adalah ...",
+        visual: { type: "clock", times: [[4, 30]] },
+        choices: ["Pukul 4.00", "Pukul 4.30", "Pukul 5.30", "Pukul 6.30"], answer: 1,
+        explanation: "Jarum panjang menunjuk 6, artinya 30 menit. Jarum pendek berada di antara 4 dan 5, jadi pukul 4.30."
+      },
+      {
+        category: "Membaca jam",
+        text: "Jam menunjukkan jarum panjang di angka 3 dan jarum pendek sedikit lewat angka 7. Pukul berapa sekarang?",
+        visual: { type: "clock", times: [[7, 15]] },
+        choices: ["Pukul 7.03", "Pukul 7.15", "Pukul 7.30", "Pukul 8.15"], answer: 1,
+        explanation: "Jarum panjang di angka 3 berarti 15 menit. Jarum pendek sedikit lewat 7, jadi waktunya pukul 7.15."
+      },
+      {
+        category: "Menghitung waktu",
+        text: "Jam pertama menunjukkan waktu mulai. Jika kegiatan berlangsung 15 menit, pukul berapa selesai?",
+        visual: { type: "clock", times: [[8, 45], [9, 0]], captions: ["Mulai", "15 menit kemudian"] },
+        choices: ["Pukul 8.50", "Pukul 9.15", "Pukul 8.45", "Pukul 9.00"], answer: 3,
+        explanation: "Dari 8.45, tambah 15 menit menjadi 9.00. Gambar jam kedua menunjukkan waktu selesai."
+      },
+      {
+        category: "Menghitung waktu",
+        text: "Nina mulai membaca pukul 1.30 dan membaca selama 2 jam. Jam berapa Nina selesai?",
+        visual: { type: "clock", times: [[1, 30], [3, 30]], captions: ["Mulai", "Selesai"] },
+        choices: ["Pukul 2.30", "Pukul 3.30", "Pukul 4.30", "Pukul 5.30"], answer: 1,
+        explanation: "Tambahkan 2 jam pada 1.30: satu jam menjadi 2.30, lalu satu jam lagi menjadi 3.30."
+      },
+      {
+        category: "Pecahan",
+        text: "Kue dibagi menjadi 4 bagian sama besar. Tiga bagian diwarnai. Pecahan bagian yang diwarnai adalah ...",
+        visual: { type: "fraction", bars: [{ parts: 4, filled: 3, label: "Kue" }] },
+        choices: ["1/4", "2/4", "3/4", "4/4"], answer: 2,
+        explanation: "Ada 4 bagian sama besar dan 3 diwarnai. Jadi bagian yang diwarnai adalah 3/4."
+      },
+      {
+        category: "Pecahan",
+        text: "Setengah dari 18 buah jeruk ditunjukkan oleh satu bagian pada gambar. Berapa jeruk dalam satu bagian?",
+        visual: { type: "fraction", bars: [{ parts: 2, filled: 1, label: "18 jeruk dibagi 2 sama banyak" }] },
+        choices: ["6 jeruk", "8 jeruk", "9 jeruk", "10 jeruk"], answer: 2,
+        explanation: "Setengah berarti membagi menjadi 2 kelompok sama banyak. 18 dibagi 2 = 9 jeruk."
+      },
+      {
+        category: "Membandingkan pecahan",
+        text: "Lihat bagian yang diwarnai. Pecahan mana yang lebih besar?",
+        visual: { type: "fraction", bars: [{ parts: 2, filled: 1, label: "Satu dari dua bagian" }, { parts: 4, filled: 1, label: "Satu dari empat bagian" }] },
+        choices: ["1/4", "1/2", "Keduanya sama", "1/8"], answer: 1,
+        explanation: "Setengah kue lebih besar daripada seperempat kue. Pada gambar, 1/2 menutupi lebih banyak bagian."
+      },
+      {
+        category: "Pecahan",
+        text: "Ada 8 potong semangka sama besar. Dua potong dimakan. Berapa bagian semangka yang belum dimakan?",
+        visual: { type: "fraction", bars: [{ parts: 8, filled: 2, label: "Potongan yang dimakan" }] },
+        choices: ["2/8", "4/8", "6/8", "8/8"], answer: 2,
+        explanation: "Dari 8 potong, 2 dimakan, sehingga tersisa 8 − 2 = 6 potong. Itu sama dengan 6/8 bagian."
+      },
+      {
+        category: "Pecahan",
+        text: "Satu kotak berisi 20 biskuit. Jika 3/5 bagian dibagikan, berapa biskuit yang dibagikan?",
+        visual: { type: "fraction", bars: [{ parts: 5, filled: 3, label: "20 biskuit, dibagi menjadi 5 kelompok sama banyak" }] },
+        choices: ["8 biskuit", "10 biskuit", "12 biskuit", "15 biskuit"], answer: 2,
+        explanation: "20 dibagi menjadi 5 kelompok, jadi setiap kelompok berisi 4 biskuit. Tiga kelompok berisi 3 × 4 = 12 biskuit."
+      },
+      {
+        category: "Urutan pola",
+        text: "Perhatikan urutan bentuk. Bentuk apakah yang tepat untuk mengisi kotak kosong?",
+        visual: { type: "pattern", tokens: ["▲", "▲", "●", "▲", "▲", "●", "?" ] },
+        choices: ["Lingkaran", "Segitiga", "Persegi", "Bintang"], answer: 1,
+        explanation: "Polanya berulang: segitiga, segitiga, lingkaran. Setelah lingkaran, pola dimulai lagi dengan segitiga."
+      },
+      {
+        category: "Urutan pola",
+        text: "Angka berikutnya pada pola 3, 6, 9, 12, ... adalah ...",
+        visual: { type: "pattern", tokens: ["3", "6", "9", "12", "?"], numeric: true },
+        choices: ["13", "14", "15", "16"], answer: 2,
+        explanation: "Setiap angka bertambah 3. Jadi setelah 12 adalah 12 + 3 = 15."
+      },
+      {
+        category: "Urutan pola",
+        text: "Pola warna berulang merah-biru-biru. Warna apa yang muncul berikutnya?",
+        visual: { type: "pattern", tokens: ["🔴", "🔵", "🔵", "🔴", "🔵", "🔵", "?" ] },
+        choices: ["Biru", "Merah", "Hijau", "Kuning"], answer: 1,
+        explanation: "Satu kelompok pola terdiri dari merah, biru, biru. Setelah dua warna biru, kelompok baru dimulai dengan merah."
+      },
+      {
+        category: "Urutan pola",
+        text: "Lengkapi pola bilangan berikut: 2, 4, 8, 16, ...",
+        visual: { type: "pattern", tokens: ["2", "4", "8", "16", "?"], numeric: true },
+        choices: ["18", "24", "30", "32"], answer: 3,
+        explanation: "Setiap angka dikalikan 2. Jadi 16 × 2 = 32."
+      },
+      {
+        category: "Urutan pola",
+        text: "Bentuk-bentuk ini berulang dalam kelompok tiga. Bentuk berikutnya adalah ...",
+        visual: { type: "pattern", tokens: ["●", "▲", "■", "●", "▲", "■", "?" ] },
+        choices: ["Lingkaran", "Segitiga", "Persegi", "Bintang"], answer: 0,
+        explanation: "Pola yang berulang adalah lingkaran, segitiga, persegi. Sesudah persegi, pola kembali ke lingkaran."
+      },
+      {
+        category: "Urutan gerak",
+        text: "Robot mulai di A1 menghadap ke kanan. Ia maju 2 petak, belok kanan, lalu maju 2 petak. Di petak mana robot berhenti?",
+        visual: { type: "robot", start: "A1", finish: "C3", commands: ["Maju 2", "Belok kanan", "Maju 2"] },
+        choices: ["C3", "B3", "C2", "D3"], answer: 0,
+        explanation: "Dari A1 maju ke C1. Belok kanan membuat robot menghadap ke bawah; maju 2 petak lagi sampai C3."
+      },
+      {
+        category: "Urutan gerak",
+        text: "Robot mulai di B2 menghadap kanan. Maju 2 petak, belok kanan, lalu maju 1 petak. Di mana robot berhenti?",
+        visual: { type: "robot", start: "B2", finish: "D3", commands: ["Maju 2", "Belok kanan", "Maju 1"] },
+        choices: ["D2", "D3", "C3", "B4"], answer: 1,
+        explanation: "Maju ke D2, lalu belok kanan menghadap ke bawah. Maju 1 petak dari D2 berhenti di D3."
+      },
+      {
+        category: "Urutan gerak",
+        text: "Robot berada di C4 dan menghadap ke atas. Ia maju 2 petak, belok kiri, lalu maju 1 petak. Di petak mana ia berhenti?",
+        visual: { type: "robot", start: "C4", finish: "B2", commands: ["Maju 2", "Belok kiri", "Maju 1"] },
+        choices: ["B2", "C2", "B3", "A2"], answer: 0,
+        explanation: "Dari C4 maju ke C2. Menghadap ke atas lalu belok kiri berarti menghadap ke kiri. Maju 1 petak sampai B2."
+      },
+      {
+        category: "Urutan gerak",
+        text: "Robot mulai di B2 menghadap kanan. Ia maju 1, belok kanan, maju 1, belok kanan, lalu maju 1. Di petak mana ia berhenti?",
+        visual: { type: "robot", start: "B2", finish: "B3", commands: ["Maju 1", "Belok kanan", "Maju 1", "Belok kanan", "Maju 1"] },
+        choices: ["C3", "B3", "A2", "B1"], answer: 1,
+        explanation: "Jalurnya: B2 ke C2, turun ke C3, lalu menghadap kiri dan maju ke B3."
+      },
+      {
+        category: "Perulangan gerak",
+        text: "Robot di A2 menghadap kanan. Perintah 'maju 1, belok kanan' diulang 4 kali. Di petak mana robot kembali berhenti?",
+        visual: { type: "robot", start: "A2", finish: "A2", commands: ["Maju 1", "Belok kanan", "Ulangi 4 kali"], repeat: true },
+        choices: ["A2", "B2", "A3", "B3"], answer: 0,
+        explanation: "Setiap pengulangan robot maju 1 lalu berbelok. Empat kali gerak membentuk satu putaran kotak dan kembali ke A2."
+      },
+      {
+        category: "Selisih",
+        text: "Pita merah panjangnya 16 cm dan pita biru 9 cm. Berapa selisih panjang kedua pita?",
+        visual: { type: "compare", values: [["Pita merah", 16], ["Pita biru", 9]], unit: "cm" },
+        choices: ["5 cm", "6 cm", "7 cm", "8 cm"], answer: 2,
+        explanation: "Selisih berarti mengurangi jumlah yang lebih besar dengan yang lebih kecil: 16 − 9 = 7 cm."
+      },
+      {
+        category: "Selisih",
+        text: "Senin perpustakaan meminjamkan 12 buku, sedangkan Selasa 8 buku. Berapa selisih jumlah buku?",
+        visual: { type: "compare", values: [["Senin", 12], ["Selasa", 8]], unit: "buku" },
+        choices: ["2 buku", "3 buku", "4 buku", "5 buku"], answer: 2,
+        explanation: "Jumlah buku pada Senin lebih banyak. Selisihnya 12 − 8 = 4 buku."
+      },
+      {
+        category: "Selisih",
+        text: "Dina mengumpulkan 23 stiker dan Riko mengumpulkan 17 stiker. Berapa stiker lebih banyak yang dikumpulkan Dina?",
+        visual: { type: "compare", values: [["Dina", 23], ["Riko", 17]], unit: "stiker" },
+        choices: ["4 stiker", "5 stiker", "6 stiker", "7 stiker"], answer: 2,
+        explanation: "Cari selisihnya: 23 − 17 = 6. Dina memiliki 6 stiker lebih banyak."
+      },
+      {
+        category: "Menyamakan jumlah",
+        text: "Toples merah berisi 30 permen dan toples biru 24 permen. Berapa permen yang dipindahkan dari merah ke biru agar jumlahnya sama?",
+        visual: { type: "compare", values: [["Toples merah", 30], ["Toples biru", 24]], unit: "permen" },
+        choices: ["2 permen", "3 permen", "4 permen", "6 permen"], answer: 1,
+        explanation: "Selisih jumlahnya 30 − 24 = 6. Agar sama, pindahkan setengah selisihnya: 6 ÷ 2 = 3 permen."
+      },
+      {
+        category: "Selisih",
+        text: "Rani mendapat 42 poin dan Bima mendapat 35 poin. Berapa selisih poin mereka?",
+        visual: { type: "compare", values: [["Rani", 42], ["Bima", 35]], unit: "poin" },
+        choices: ["5 poin", "6 poin", "7 poin", "8 poin"], answer: 2,
+        explanation: "Kurangi skor yang lebih kecil dari skor yang lebih besar: 42 − 35 = 7 poin."
+      },
+      {
+        category: "Membaca grafik",
+        text: "Grafik menunjukkan jumlah apel yang dipetik. Pada hari apa jumlah apel paling banyak?",
+        visual: { type: "chart", title: "Apel yang Dipetik", data: [["Senin", 4], ["Selasa", 7], ["Rabu", 5], ["Kamis", 3]] },
+        choices: ["Senin", "Selasa", "Rabu", "Kamis"], answer: 1,
+        explanation: "Batang tertinggi adalah Selasa, yaitu 7 apel. Jadi jumlah terbanyak dipetik pada hari Selasa."
+      },
+      {
+        category: "Membaca grafik",
+        text: "Berapa selisih buku yang dibaca pada hari paling banyak dan hari paling sedikit?",
+        visual: { type: "chart", title: "Buku yang Dibaca", data: [["Senin", 3], ["Selasa", 9], ["Rabu", 5], ["Kamis", 7]] },
+        choices: ["4 buku", "5 buku", "6 buku", "7 buku"], answer: 2,
+        explanation: "Hari terbanyak adalah Selasa dengan 9 buku. Hari tersedikit adalah Senin dengan 3 buku. Selisihnya 9 − 3 = 6 buku."
+      },
+      {
+        category: "Membaca grafik",
+        text: "Berapa jumlah seluruh bintang yang dikumpulkan selama tiga hari?",
+        visual: { type: "chart", title: "Bintang yang Dikumpulkan", data: [["Senin", 5], ["Selasa", 4], ["Rabu", 6]] },
+        choices: ["13 bintang", "14 bintang", "15 bintang", "16 bintang"], answer: 2,
+        explanation: "Jumlah seluruhnya adalah 5 + 4 + 6 = 15 bintang."
+      },
+      {
+        category: "Membaca grafik",
+        text: "Berapa lebih banyak buku yang dipinjam pada Selasa daripada Rabu?",
+        visual: { type: "chart", title: "Buku yang Dipinjam", data: [["Senin", 6], ["Selasa", 8], ["Rabu", 4], ["Kamis", 5]] },
+        choices: ["2 buku", "3 buku", "4 buku", "5 buku"], answer: 2,
+        explanation: "Selasa ada 8 buku dan Rabu ada 4 buku. Selisihnya 8 − 4 = 4 buku."
+      },
+      {
+        category: "Membaca grafik",
+        text: "Grafik menunjukkan jumlah wortel yang dipanen. Berapa wortel yang dipanen pada Kamis?",
+        visual: { type: "chart", title: "Wortel yang Dipanen", data: [["Senin", 2], ["Selasa", 5], ["Rabu", 4], ["Kamis", 7]] },
+        choices: ["2 wortel", "4 wortel", "5 wortel", "7 wortel"], answer: 3,
+        explanation: "Lihat batang di atas label Kamis. Angkanya 7, jadi ada 7 wortel yang dipanen."
+      }
+    ];
+
+    const quiz = document.getElementById("quiz");
+    let current = -1;
+    let score = 0;
+    let answered = false;
+
+    function clockSvg(hour, minute) {
+      const center = 70;
+      const point = (angle, radius) => {
+        const radians = (angle - 90) * Math.PI / 180;
+        return [center + Math.cos(radians) * radius, center + Math.sin(radians) * radius];
+      };
+      const numbers = Array.from({ length: 12 }, (_, index) => {
+        const value = index + 1;
+        const [x, y] = point(value * 30, 52);
+        return `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#34415d">${value}</text>`;
+      }).join("");
+      const minutePoint = point(minute * 6, 40);
+      const hourPoint = point(((hour % 12) + minute / 60) * 30, 28);
+      return `<svg viewBox="0 0 140 140" role="img" aria-label="Jam analog ${hour}.${String(minute).padStart(2, "0")}"><circle cx="70" cy="70" r="64" fill="white" stroke="#596681" stroke-width="3"/>${numbers}<line x1="70" y1="70" x2="${minutePoint[0]}" y2="${minutePoint[1]}" stroke="#e45164" stroke-width="4" stroke-linecap="round"/><line x1="70" y1="70" x2="${hourPoint[0]}" y2="${hourPoint[1]}" stroke="#202b45" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="70" r="4" fill="#202b45"/></svg>`;
+    }
+
+    function visualMarkup(visual) {
+      if (!visual) return "";
+      if (visual.type === "clock") {
+        return `<div class="visual"><div class="clock-row">${visual.times.map(([hour, minute], index) => `<div class="clock-card">${clockSvg(hour, minute)}${visual.captions ? `<span class="clock-caption">${visual.captions[index]}</span>` : ""}</div>`).join("")}</div></div>`;
+      }
+      if (visual.type === "fraction") {
+        return `<div class="visual"><div class="fraction-row">${visual.bars.map((bar, index) => `<div class="fraction-card"><span class="fraction-label">${bar.label}</span><div class="fraction-strip" role="img" aria-label="${bar.filled} dari ${bar.parts} bagian diwarnai">${Array.from({ length: bar.parts }, (_, part) => `<span class="fraction-part ${part < bar.filled ? (index % 2 ? "green" : "shaded") : ""}"></span>`).join("")}</div></div>`).join("")}</div></div>`;
+      }
+      if (visual.type === "pattern") {
+        return `<div class="visual"><div class="sequence-row" role="img" aria-label="Urutan pola">${visual.tokens.map(token => `<span class="sequence-item ${visual.numeric ? "number" : ""} ${token === "?" ? "missing" : ""}">${token}</span>`).join("")}</div></div>`;
+      }
+      if (visual.type === "robot") {
+        const start = visual.start;
+        const finish = visual.finish;
+        const cells = [];
+        for (let row = 1; row <= 4; row++) {
+          for (let column = 0; column < 4; column++) {
+            const label = `${String.fromCharCode(65 + column)}${row}`;
+            const type = label === start && label === finish ? "start finish" : label === start ? "start" : label === finish ? "finish" : "";
+            const content = label === start && label === finish ? "🤖⚑" : label === start ? "🤖" : label === finish ? "⚑" : label;
+            cells.push(`<span class="robot-cell ${type}">${content}</span>`);
+          }
+        }
+        return `<div class="visual"><div class="robot-layout"><p class="visual-title">Papan petak robot</p><div class="robot-grid" role="img" aria-label="Robot mulai di ${start}; bendera tujuan di ${finish}">${cells.join("")}</div><div class="commands">${visual.commands.map(command => `<span class="command">${command}</span>`).join("")}${visual.repeat ? `<span class="repeat-badge">↻ Ulangi 4 kali</span>` : ""}</div></div></div>`;
+      }
+      if (visual.type === "compare") {
+        const maximum = Math.max(...visual.values.map(([, value]) => value));
+        const bars = visual.values.map(([name, value]) => {
+          const height = Math.max(32, value / maximum * 112);
+          return `<div class="compare-card"><div class="compare-bar" style="height:${height}px">${value}</div><span class="compare-name">${name}<br>${visual.unit}</span></div>`;
+        }).join("");
+        return `<div class="visual"><div class="compare-row">${bars}</div></div>`;
+      }
+      if (visual.type === "chart") {
+        const maximum = Math.max(...visual.data.map(([, value]) => value));
+        return `<div class="visual"><p class="visual-title">${visual.title}</p><div class="chart" role="img" aria-label="${visual.title}: ${visual.data.map(([label, value]) => `${label} ${value}`).join(", ")}">${visual.data.map(([label, value]) => `<div class="chart-item"><div class="chart-bar" style="height:${Math.max(26, value / maximum * 112)}px">${value}</div><span>${label}</span></div>`).join("")}</div></div>`;
+      }
+      return "";
+    }
+
+    function renderStart() {
+      quiz.innerHTML = `
+        <div class="result">
+          <div class="result-mark">🏅</div>
+          <span class="category">Persiapan lomba · Kelas 3 SD</span>
+          <h1>Petualangan Logika Matematika</h1>
+          <p class="intro">Siapkan kemampuan membaca jam, memahami pecahan, menemukan pola, menjalankan perintah robot, menghitung selisih, dan membaca grafik. Ada 30 soal bergambar untuk kamu!</p>
+          <button class="primary" type="button" id="start">Mulai latihan</button>
+        </div>`;
+      document.getElementById("start").addEventListener("click", () => {
+        score = 0;
+        renderQuestion(0);
+      });
+    }
+
+    function renderQuestion(index) {
+      current = index;
+      answered = false;
+      const item = questions[index];
+      quiz.innerHTML = `
+        <div class="progress-meta"><span>Soal ${index + 1} dari ${questions.length}</span><span>Skor: ${score}</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Kemajuan kuis" aria-valuemin="0" aria-valuemax="${questions.length}" aria-valuenow="${index}"><div class="progress-fill" style="width:${(index / questions.length) * 100}%"></div></div>
+        <span class="category">${item.category}</span>
+        <p class="question" id="question-text">${item.text}</p>
+        ${visualMarkup(item.visual)}
+        <div class="choices" role="group" aria-labelledby="question-text">
+          ${item.choices.map((choice, i) => `<button class="choice" type="button" data-choice="${i}"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${choice}</span></button>`).join("")}
+        </div>
+        <div class="feedback" id="feedback" role="status"></div>
+        <div class="actions"><button class="secondary" type="button" id="quit">Keluar</button><button class="primary" type="button" id="next" disabled>${index === questions.length - 1 ? "Lihat hasil" : "Soal berikutnya"}</button></div>`;
+
+      quiz.querySelectorAll(".choice").forEach(button => {
+        button.addEventListener("click", () => selectAnswer(Number(button.dataset.choice)));
+      });
+      document.getElementById("next").addEventListener("click", () => {
+        if (index + 1 < questions.length) renderQuestion(index + 1);
+        else renderResult();
+      });
+      document.getElementById("quit").addEventListener("click", renderStart);
+    }
+
+    function selectAnswer(selected) {
+      if (answered) return;
+      answered = true;
+      const item = questions[current];
+      const isCorrect = selected === item.answer;
+      if (isCorrect) score++;
+      quiz.querySelectorAll(".choice").forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.answer) button.classList.add("correct");
+        else if (index === selected) button.classList.add("incorrect");
+      });
+      const feedback = document.getElementById("feedback");
+      feedback.className = `feedback visible ${isCorrect ? "good" : "try-again"}`;
+      feedback.innerHTML = `<strong>${isCorrect ? "Benar! 🎉" : `Belum tepat. Jawaban yang benar: ${String.fromCharCode(65 + item.answer)}. ${item.choices[item.answer]}`}</strong>${item.explanation}`;
+      document.getElementById("next").disabled = false;
+      quiz.querySelector(".progress-meta span:last-child").textContent = `Skor: ${score}`;
+    }
+
+    function renderResult() {
+      const percent = Math.round((score / questions.length) * 100);
+      let message = "Terus berlatih, kamu pasti makin jago!";
+      if (score >= 25) message = "Luar biasa! Kamu siap menghadapi tantangan lomba.";
+      else if (score >= 18) message = "Hebat! Kamu sudah menguasai banyak materi.";
+      else if (score >= 10) message = "Usaha yang bagus! Coba lagi agar makin percaya diri.";
+      quiz.innerHTML = `
+        <div class="result">
+          <div class="result-mark">${percent >= 60 ? "🏆" : "🌱"}</div>
+          <span class="category">Latihan selesai</span>
+          <h1>Kerja bagus!</h1>
+          <div class="result-score">${score} / ${questions.length}</div>
+          <p class="intro">${message}</p>
+          <button class="primary" type="button" id="restart">Ulangi latihan</button>
+        </div>`;
+      document.getElementById("restart").addEventListener("click", () => {
+        score = 0;
+        renderQuestion(0);
+      });
+    }
+
+    renderStart();
+  </script>
+</body>
+</html>
